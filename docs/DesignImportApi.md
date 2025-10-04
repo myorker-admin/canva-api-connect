@@ -19,38 +19,39 @@ All URIs are relative to *https://api.canva.com/rest*
 Starts a new [asynchronous job](https://www.canva.dev/docs/connect/api-requests-responses/#asynchronous-job-endpoints) to import an external file as a new design in Canva.  The request format for this endpoint has an &#x60;application/octet-stream&#x60; body of bytes, and the information about the import is provided using an &#x60;Import-Metadata&#x60; header.  Supported file types for imports are listed in [Design imports overview](https://www.canva.dev/docs/connect/api-reference/design-imports/#supported-file-types).  &lt;Note&gt;  For more information on the workflow for using asynchronous jobs, see [API requests and responses](https://www.canva.dev/docs/connect/api-requests-responses/#asynchronous-job-endpoints). You can check the status and get the results of design import jobs created with this API using the [Get design import job API](https://www.canva.dev/docs/connect/api-reference/design-imports/get-design-import-job/).  &lt;/Note&gt;
 
 ### Example
+
 ```java
 // Import classes:
-import org.openapitools.client.ApiClient;
-import org.openapitools.client.ApiException;
-import org.openapitools.client.Configuration;
-import org.openapitools.client.auth.*;
-import org.openapitools.client.models.*;
-import org.openapitools.client.api.DesignImportApi;
+
+import org.myorker.canva.ApiException;
+import org.myorker.canva.ApiClient;
+import org.myorker.canva.Configuration;
+import org.myorker.canva.auth.*;
+import org.myorker.canva.api.DesignImportApi;
 
 public class Example {
-  public static void main(String[] args) {
-    ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.canva.com/rest");
-    
-    // Configure OAuth2 access token for authorization: oauthAuthCode
-    OAuth oauthAuthCode = (OAuth) defaultClient.getAuthentication("oauthAuthCode");
-    oauthAuthCode.setAccessToken("YOUR ACCESS TOKEN");
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://api.canva.com/rest");
 
-    DesignImportApi apiInstance = new DesignImportApi(defaultClient);
-    DesignImportMetadata importMetadata = new DesignImportMetadata(); // DesignImportMetadata | 
-    File body = new File("/path/to/file"); // File | Binary of the file to import.
-    try {
-      CreateDesignImportJobResponse result = apiInstance.createDesignImportJob(importMetadata, body);
-      System.out.println(result);
-    } catch (ApiException e) {
-      System.err.println("Exception when calling DesignImportApi#createDesignImportJob");
-      System.err.println("Status code: " + e.getCode());
-      System.err.println("Reason: " + e.getResponseBody());
-      System.err.println("Response headers: " + e.getResponseHeaders());
-      e.printStackTrace();
+        // Configure OAuth2 access token for authorization: oauthAuthCode
+        OAuth oauthAuthCode = (OAuth) defaultClient.getAuthentication("oauthAuthCode");
+        oauthAuthCode.setAccessToken("YOUR ACCESS TOKEN");
+
+        DesignImportApi apiInstance = new DesignImportApi(defaultClient);
+        DesignImportMetadata importMetadata = new DesignImportMetadata(); // DesignImportMetadata | 
+        File body = new File("/path/to/file"); // File | Binary of the file to import.
+        try {
+            CreateDesignImportJobResponse result = apiInstance.createDesignImportJob(importMetadata, body);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling DesignImportApi#createDesignImportJob");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
     }
-  }
 }
 ```
 
@@ -89,37 +90,38 @@ public class Example {
 Starts a new [asynchronous job](https://www.canva.dev/docs/connect/api-requests-responses/#asynchronous-job-endpoints) to import an external file from a URL as a new design in Canva.  Supported file types for imports are listed in [Design imports overview](https://www.canva.dev/docs/connect/api-reference/design-imports/#supported-file-types).  &lt;Note&gt;  For more information on the workflow for using asynchronous jobs, see [API requests and responses](https://www.canva.dev/docs/connect/api-requests-responses/#asynchronous-job-endpoints). You can check the status and get the results of design import jobs created with this API using the [Get URL import job API](https://www.canva.dev/docs/connect/api-reference/design-imports/get-url-import-job/).  &lt;/Note&gt;
 
 ### Example
+
 ```java
 // Import classes:
-import org.openapitools.client.ApiClient;
-import org.openapitools.client.ApiException;
-import org.openapitools.client.Configuration;
-import org.openapitools.client.auth.*;
-import org.openapitools.client.models.*;
-import org.openapitools.client.api.DesignImportApi;
+
+import org.myorker.canva.ApiClient;
+import org.myorker.canva.ApiException;
+import org.myorker.canva.Configuration;
+import org.myorker.canva.auth.*;
+import org.myorker.canva.api.DesignImportApi;
 
 public class Example {
-  public static void main(String[] args) {
-    ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.canva.com/rest");
-    
-    // Configure OAuth2 access token for authorization: oauthAuthCode
-    OAuth oauthAuthCode = (OAuth) defaultClient.getAuthentication("oauthAuthCode");
-    oauthAuthCode.setAccessToken("YOUR ACCESS TOKEN");
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://api.canva.com/rest");
 
-    DesignImportApi apiInstance = new DesignImportApi(defaultClient);
-    CreateUrlImportJobRequest createUrlImportJobRequest = new CreateUrlImportJobRequest(); // CreateUrlImportJobRequest | 
-    try {
-      CreateUrlImportJobResponse result = apiInstance.createUrlImportJob(createUrlImportJobRequest);
-      System.out.println(result);
-    } catch (ApiException e) {
-      System.err.println("Exception when calling DesignImportApi#createUrlImportJob");
-      System.err.println("Status code: " + e.getCode());
-      System.err.println("Reason: " + e.getResponseBody());
-      System.err.println("Response headers: " + e.getResponseHeaders());
-      e.printStackTrace();
+        // Configure OAuth2 access token for authorization: oauthAuthCode
+        OAuth oauthAuthCode = (OAuth) defaultClient.getAuthentication("oauthAuthCode");
+        oauthAuthCode.setAccessToken("YOUR ACCESS TOKEN");
+
+        DesignImportApi apiInstance = new DesignImportApi(defaultClient);
+        CreateUrlImportJobRequest createUrlImportJobRequest = new CreateUrlImportJobRequest(); // CreateUrlImportJobRequest | 
+        try {
+            CreateUrlImportJobResponse result = apiInstance.createUrlImportJob(createUrlImportJobRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling DesignImportApi#createUrlImportJob");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
     }
-  }
 }
 ```
 
@@ -157,37 +159,39 @@ public class Example {
 Gets the result of a design import job created using the [Create design import job API](https://www.canva.dev/docs/connect/api-reference/design-imports/create-design-import-job/).  You might need to make multiple requests to this endpoint until you get a &#x60;success&#x60; or &#x60;failed&#x60; status. For more information on the workflow for using asynchronous jobs, see [API requests and responses](https://www.canva.dev/docs/connect/api-requests-responses/#asynchronous-job-endpoints).
 
 ### Example
+
 ```java
 // Import classes:
-import org.openapitools.client.ApiClient;
-import org.openapitools.client.ApiException;
-import org.openapitools.client.Configuration;
-import org.openapitools.client.auth.*;
+
+import org.myorker.canva.ApiClient;
+import org.myorker.canva.Configuration;
+import org.myorker.canva.ApiException;
+import org.myorker.canva.auth.*;
 import org.openapitools.client.models.*;
-import org.openapitools.client.api.DesignImportApi;
+import org.myorker.canva.api.DesignImportApi;
 
 public class Example {
-  public static void main(String[] args) {
-    ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.canva.com/rest");
-    
-    // Configure OAuth2 access token for authorization: oauthAuthCode
-    OAuth oauthAuthCode = (OAuth) defaultClient.getAuthentication("oauthAuthCode");
-    oauthAuthCode.setAccessToken("YOUR ACCESS TOKEN");
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://api.canva.com/rest");
 
-    DesignImportApi apiInstance = new DesignImportApi(defaultClient);
-    String jobId = "f81b26fd-a33d-4c2d-9e8c-4a7aca798b17"; // String | The design import job ID.
-    try {
-      GetDesignImportJobResponse result = apiInstance.getDesignImportJob(jobId);
-      System.out.println(result);
-    } catch (ApiException e) {
-      System.err.println("Exception when calling DesignImportApi#getDesignImportJob");
-      System.err.println("Status code: " + e.getCode());
-      System.err.println("Reason: " + e.getResponseBody());
-      System.err.println("Response headers: " + e.getResponseHeaders());
-      e.printStackTrace();
+        // Configure OAuth2 access token for authorization: oauthAuthCode
+        OAuth oauthAuthCode = (OAuth) defaultClient.getAuthentication("oauthAuthCode");
+        oauthAuthCode.setAccessToken("YOUR ACCESS TOKEN");
+
+        DesignImportApi apiInstance = new DesignImportApi(defaultClient);
+        String jobId = "f81b26fd-a33d-4c2d-9e8c-4a7aca798b17"; // String | The design import job ID.
+        try {
+            GetDesignImportJobResponse result = apiInstance.getDesignImportJob(jobId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling DesignImportApi#getDesignImportJob");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
     }
-  }
 }
 ```
 
@@ -225,37 +229,39 @@ public class Example {
 Gets the result of a URL import job created using the [Create URL import job API](https://www.canva.dev/docs/connect/api-reference/design-imports/create-url-import-job/).  You might need to make multiple requests to this endpoint until you get a &#x60;success&#x60; or &#x60;failed&#x60; status. For more information on the workflow for using asynchronous jobs, see [API requests and responses](https://www.canva.dev/docs/connect/api-requests-responses/#asynchronous-job-endpoints).
 
 ### Example
+
 ```java
 // Import classes:
-import org.openapitools.client.ApiClient;
-import org.openapitools.client.ApiException;
-import org.openapitools.client.Configuration;
-import org.openapitools.client.auth.*;
+
+import org.myorker.canva.ApiClient;
+import org.myorker.canva.ApiException;
+import org.myorker.canva.Configuration;
+import org.myorker.canva.auth.*;
 import org.openapitools.client.models.*;
-import org.openapitools.client.api.DesignImportApi;
+import org.myorker.canva.api.DesignImportApi;
 
 public class Example {
-  public static void main(String[] args) {
-    ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://api.canva.com/rest");
-    
-    // Configure OAuth2 access token for authorization: oauthAuthCode
-    OAuth oauthAuthCode = (OAuth) defaultClient.getAuthentication("oauthAuthCode");
-    oauthAuthCode.setAccessToken("YOUR ACCESS TOKEN");
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://api.canva.com/rest");
 
-    DesignImportApi apiInstance = new DesignImportApi(defaultClient);
-    String jobId = "f81b26fd-a33d-4c2d-9e8c-4a7aca798b17"; // String | The ID of the URL import job.
-    try {
-      GetUrlImportJobResponse result = apiInstance.getUrlImportJob(jobId);
-      System.out.println(result);
-    } catch (ApiException e) {
-      System.err.println("Exception when calling DesignImportApi#getUrlImportJob");
-      System.err.println("Status code: " + e.getCode());
-      System.err.println("Reason: " + e.getResponseBody());
-      System.err.println("Response headers: " + e.getResponseHeaders());
-      e.printStackTrace();
+        // Configure OAuth2 access token for authorization: oauthAuthCode
+        OAuth oauthAuthCode = (OAuth) defaultClient.getAuthentication("oauthAuthCode");
+        oauthAuthCode.setAccessToken("YOUR ACCESS TOKEN");
+
+        DesignImportApi apiInstance = new DesignImportApi(defaultClient);
+        String jobId = "f81b26fd-a33d-4c2d-9e8c-4a7aca798b17"; // String | The ID of the URL import job.
+        try {
+            GetUrlImportJobResponse result = apiInstance.getUrlImportJob(jobId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling DesignImportApi#getUrlImportJob");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
     }
-  }
 }
 ```
 

@@ -6,7 +6,7 @@
     <packaging>jar</packaging>
     <name>canva-api-connect</name>
     <version>1.0</version>
-    <description>OpenAPI Java</description>
+    <description>Canva connect api client</description>
 
     <distributionManagement>
         <repository>

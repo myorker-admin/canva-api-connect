@@ -82,11 +82,12 @@ Please follow the [installation](#installation) instruction and execute the foll
 ```java
 
 // Import classes:
-import org.openapitools.client.ApiClient;
-import org.openapitools.client.ApiException;
-import org.openapitools.client.Configuration;
-import org.openapitools.client.model.*;
-import org.openapitools.client.api.AppApi;
+
+import org.myorker.canva.ApiClient;
+import org.myorker.canva.ApiException;
+import org.myorker.canva.Configuration;
+import org.myorker.canva.model.*;
+import org.myorker.canva.api.AppApi;
 
 public class Example {
   public static void main(String[] args) {
